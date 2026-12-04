@@ -1,5 +1,10 @@
-public class Clubs {
+public class Clubs extends StudentClub {
     public void clubInfo(String name,String members,String schedule,String mentor,String location){
+    }
+
+    @Override
+    public void addMember(clubMember clubMember) {
+
     }
 }
 class chessClub extends Clubs {
