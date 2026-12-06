@@ -1,74 +1,66 @@
+import java.util.ArrayList;
+
 public class Clubs extends StudentClub {
-    public void clubInfo(String name,String members,String schedule,String mentor,String location){
+    String clubName;
+    String schedule;
+    String location;
+    String mentor;
+    ArrayList<clubMember> members = new ArrayList<>();
+
+    public Clubs(String clubName, String schedule, String location, String mentor){
+        this.clubName=clubName;
+        this.schedule=schedule;
+        this.location=location;
+        this.mentor=mentor;
+    }
+
+    public void clubInfo(){
+        System.out.println("Club: " + clubName);
+        System.out.println("Schedule: " + schedule);
+        System.out.println("Location: " + location);
+        System.out.println("Mentor: " + mentor);
+        System.out.println("Members: " + members.size());
+        for (clubMember m : members) {
+            System.out.println(" - " + m.name);
+        }
     }
 
     @Override
-    public void addMember(clubMember clubMember) {
-
+    public void addMember(clubMember member) {
+        members.add(member);
     }
 }
+
 class chessClub extends Clubs {
-    public String members;
-    public String schedule;
-    public String location;
-    public String mentor;
-
-    public chessClub(String members,String schedule,String location,String mentor){
-        this.members=members;
-        this.schedule=schedule;
-        this.location=location;
-        this.mentor=mentor;
-
+    public chessClub(String schedule, String location, String mentor){
+        super("Chess Club", schedule, location, mentor);
     }
 }
+
 class esportsClub extends Clubs {
-    public String members;
-    public String schedule;
-    public String location;
-    public String mentor;
-
-    public esportsClub(String members,String schedule,String location,String mentor){
-        this.members=members;
-        this.schedule=schedule;
-        this.location=location;
-        this.mentor=mentor;
-
+    public esportsClub(String schedule, String location, String mentor){
+        super("Esports Club", schedule, location, mentor);
     }
 }
+
 class readingClub extends Clubs {
-    public String members;
-    public String schedule;
-    public String location;
-    public String mentor;
-
-    public readingClub(String members,String schedule,String location,String mentor){
-        this.members=members;
-        this.schedule=schedule;
-        this.location=location;
-        this.mentor=mentor;
-
+    public readingClub(String schedule, String location, String mentor){
+        super("Reading Club", schedule, location, mentor);
     }
 }
+
 class animeClub extends Clubs {
-    public String members;
-    public String schedule;
-    public String location;
-    public String mentor;
-
-    public animeClub(String members,String schedule,String location,String mentor){
-        this.members=members;
-        this.schedule=schedule;
-        this.location=location;
-        this.mentor=mentor;
-
+    public animeClub(String schedule, String location, String mentor){
+        super("Anime Club", schedule, location, mentor);
     }
 }
-class clubActivities extends Clubs {
-    public String devWorkshops;
-    public String training;
-    public String guestLectures;
-    public String devActivities;
-    public String studentOrg;
+
+class clubActivities {
+    String devWorkshops;
+    String training;
+    String guestLectures;
+    String devActivities;
+    String studentOrg;
 
     public clubActivities(String devWorkshops,String training,String guestLectures,String devActivities,String studentOrg){
         this.devWorkshops=devWorkshops;
@@ -76,6 +68,5 @@ class clubActivities extends Clubs {
         this.guestLectures=guestLectures;
         this.devActivities=devActivities;
         this.studentOrg=studentOrg;
-
     }
 }
