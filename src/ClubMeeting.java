@@ -40,7 +40,6 @@ class facultyMentor {
     String department;
     int ID;
 }
-import java.util.ArrayList;
 
 abstract class clubMeeting {
     String meetingName;
